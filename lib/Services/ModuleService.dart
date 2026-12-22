@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:alhir_kitchen_v1/Pages/edit_meal_page.dart';
 import 'package:alhir_kitchen_v1/Pages/homePage.dart';
 import 'package:alhir_kitchen_v1/Pages/mealsPages/breakfastPage.dart';
 import 'package:alhir_kitchen_v1/Pages/mealsPages/dessertPage.dart';
@@ -236,6 +237,74 @@ class ModuleService extends ChangeNotifier {
       ),
     );
     commands.add({'mealId': meal.id, 'user': username});
+    notifyListeners();
+  }
+
+  void editMeal(Meal meal, BuildContext context) {
+    mealNameController.text = meal.mealName;
+    image = File(meal.imageURL);
+    notifyListeners();
+
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (context) => EditMealPage(meal: meal)),
+    );
+  }
+
+  void updateMeal(String id, BuildContext context) {
+    final mealName = mealNameController.text.trim();
+    if (mealName.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            "You have to put a meal name!",
+            style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+          ),
+          backgroundColor: Color(0xFFF55050),
+        ),
+      );
+      return;
+    }
+
+    if (image == null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            "You have to select a meal image!",
+            style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+          ),
+          backgroundColor: Color(0xFFF55050),
+        ),
+      );
+      return;
+    }
+
+    final mealIndex = meals.indexWhere((meal) => meal.id == id);
+    if (mealIndex == -1) return;
+
+    final currentMeal = meals[mealIndex];
+    meals[mealIndex] = Meal(
+      id: currentMeal.id,
+      mealName: mealName,
+      mealType: currentMeal.mealType,
+      imageURL: image!.path,
+    );
+
+    notifyListeners();
+
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          "Meal updated successfully!",
+          style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+        ),
+        backgroundColor: Color(0xFF65B741),
+      ),
+    );
+    Navigator.pop(context);
+
+    mealNameController.clear();
+    image = null;
     notifyListeners();
   }
 }

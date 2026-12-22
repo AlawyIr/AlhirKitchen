@@ -1,4 +1,5 @@
 import 'dart:io';
+
 import 'package:alhir_kitchen_v1/Services/ModuleService.dart';
 import 'package:alhir_kitchen_v1/Services/meals.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
@@ -96,6 +97,14 @@ class MealTile extends StatelessWidget {
                               value.commandMeal(meal, context);
                             },
                             icon: Icon(Icons.add),
+                            iconSize: 30,
+                          ),
+
+                          IconButton(
+                            onPressed: () {
+                              value.editMeal(meal, context);
+                            },
+                            icon: Icon(Icons.edit),
                             iconSize: 30,
                           ),
                         ],

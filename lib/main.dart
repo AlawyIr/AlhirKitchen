@@ -1,3 +1,4 @@
+import 'package:alhir_kitchen_v1/Pages/edit_meal_page.dart';
 import 'package:alhir_kitchen_v1/Pages/homePage.dart';
 import 'package:alhir_kitchen_v1/Services/ModuleService.dart';
 import 'package:material_ui/material_ui.dart';
