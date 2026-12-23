@@ -1,4 +1,3 @@
-import 'package:alhir_kitchen_v1/Pages/edit_meal_page.dart';
 import 'package:alhir_kitchen_v1/Pages/homePage.dart';
 import 'package:alhir_kitchen_v1/Services/ModuleService.dart';
 import 'package:material_ui/material_ui.dart';
@@ -25,3 +24,12 @@ class MyApp extends StatelessWidget  {
     );
   }
 }
+
+/* 
+git add .
+git commit -m "Updated home page"
+git push
+
+
+Supabase Proj Password: 5417801Lolo
+ */
